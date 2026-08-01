@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9e3d8">
+<title>蒔裳秝景｜數位管家 TEST｜照片彈窗 Demo</title>
+<style>
+:root{
+  --bg:#f5f0e7;--paper:#fffdf9;--text:#5b5146;--muted:#8a8074;
+  --green:#7b846e;--green2:#9aa28e;--soft:#f0e9de;--line:#e7ded2;
+  --warning:#9a644e;--warning-bg:#fff4eb;--shadow:0 16px 42px rgba(91,76,60,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  background:
+    radial-gradient(circle at 12% 0%,rgba(255,255,255,.92),transparent 28%),
+    linear-gradient(180deg,#eee5d8 0,#f6f1e9 430px);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif
+}
+.wrap{width:min(100%,880px);margin:auto;padding:18px 14px 64px}
+.hero{
+  position:relative;overflow:hidden;min-height:390px;padding:36px 24px 40px;border-radius:32px;
+  color:#5d5347;text-align:center;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,255,255,.88) 0 8%,transparent 9%),
+    radial-gradient(circle at 88% 18%,rgba(222,208,189,.22) 0 13%,transparent 14%),
+    linear-gradient(155deg,#fbf7f0 0%,#f5eee4 58%,#eee4d7 100%);
+  border:1px solid rgba(150,132,109,.18);
+  box-shadow:0 16px 42px rgba(92,76,58,.10)
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;pointer-events:none;width:190px;height:270px;
+  background-repeat:no-repeat;background-size:contain;opacity:.18
+}
+.hero:before{
+  left:-38px;top:-36px;transform:rotate(-12deg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 260'%3E%3Cg fill='none' stroke='%23a08d72' stroke-width='2'%3E%3Cpath d='M40 245 C55 185 50 115 115 30'/%3E%3Cpath d='M63 195 C40 174 29 151 30 124 C56 132 72 151 75 174'/%3E%3Cpath d='M79 145 C101 128 114 108 118 84 C94 91 80 108 73 129'/%3E%3Cpath d='M91 104 C73 87 64 68 65 48 C86 54 99 68 101 88'/%3E%3Cpath d='M108 61 C127 49 138 35 143 18 C125 21 113 31 104 46'/%3E%3C/g%3E%3C/svg%3E")
+}
+.hero:after{
+  right:-38px;bottom:-52px;transform:rotate(166deg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 260'%3E%3Cg fill='none' stroke='%2387957f' stroke-width='2'%3E%3Cpath d='M40 245 C55 185 50 115 115 30'/%3E%3Cpath d='M63 195 C40 174 29 151 30 124 C56 132 72 151 75 174'/%3E%3Cpath d='M79 145 C101 128 114 108 118 84 C94 91 80 108 73 129'/%3E%3Cpath d='M91 104 C73 87 64 68 65 48 C86 54 99 68 101 88'/%3E%3C/g%3E%3C/svg%3E")
+}
+.hero>*{position:relative;z-index:1}
+.logo{
+  width:116px;max-height:92px;object-fit:contain;filter:none;opacity:1;
+  margin:0 auto 20px;display:block
+}
+.hero h1{
+  margin:0 0 7px;font-size:clamp(36px,9vw,56px);letter-spacing:.09em;
+  color:#5c5247;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif
+}
+.en{font-size:12px;letter-spacing:.24em;color:#8b8175}
+.hero-copy{
+  max-width:620px;margin:24px auto 0;line-height:1.95;font-size:14px;
+  white-space:pre-line;color:#756b60
+}
+.slogan{margin-top:18px;font:italic 15px Georgia,serif;color:#8a7762}
+.welcome{
+  width:min(100%,520px);margin:27px auto 0;padding-top:18px;
+  border-top:1px solid rgba(133,116,94,.20);
+  font-size:13px;line-height:1.7;color:#7d7469
+}
+.section-label{margin:30px 4px 10px;color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.mainmenu{display:grid;grid-template-columns:1fr;gap:11px}
+.mainmenu a{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:92px;padding:17px 18px;
+  border-radius:21px;background:#fffdf9;border:1px solid #e8dfd3;color:inherit;text-decoration:none;
+  box-shadow:0 8px 22px rgba(95,78,59,.05)
+}
+.menu-left{display:flex;align-items:center;gap:14px}
+.menu-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#f1e9de;font-size:23px}
+.mainmenu strong{display:block;font-size:17px;margin-bottom:4px}
+.mainmenu small{color:var(--muted);line-height:1.45}
+.arrow{font-size:20px;color:#a4a89f}
+
+section.card{
+  margin:18px 0;padding:22px 19px;border-radius:24px;background:#fffdf9;
+  border:1px solid #e8dfd3;box-shadow:0 9px 25px rgba(95,78,59,.05);scroll-margin-top:16px
+}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h2{margin:0;font-size:23px}
+.badge{padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--green);font-size:12px;white-space:nowrap}
+.notice{padding:14px 15px;border-left:4px solid var(--green2);border-radius:13px;background:#f4f6f1;line-height:1.75;font-size:14px}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{padding:15px;border-radius:17px;background:#faf7f1;border:1px solid #ece4d9}
+.stat small{display:block;color:var(--muted);margin-bottom:6px}
+.stat strong{font-size:17px;color:var(--green)}
+.stat.important{background:#fff3ea;border-color:#efd9ca}
+.stat.important strong{color:var(--warning)}
+
+/* stay.type = row：滿版資訊列，顯示在資訊卡與 Wi-Fi 之間 */
+.stay-rows{margin:16px 2px 14px}
+.stay-row{
+  display:flex;align-items:center;gap:13px;padding:15px 3px 16px;
+  border-top:1px solid #e9dfd2
+}
+.stay-row:last-child{border-bottom:1px solid #e9dfd2}
+.stay-row-icon{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border-radius:13px;background:#f1ece4;font-size:21px
+}
+.stay-row-body{flex:1;min-width:0}
+.stay-row-title{font-size:16px;font-weight:800;line-height:1.4}
+.stay-row-description{margin-top:3px;color:#7c695c;font-size:14px;line-height:1.6}
+.stay-row-badge{
+  flex:0 0 auto;padding:5px 9px;border-radius:999px;
+  background:#eee7dc;color:#92745f;font-size:11px;white-space:nowrap
+}
+
+.wifi-card{margin-top:16px;padding:17px;border-radius:19px;background:linear-gradient(135deg,#eef2eb,#f8f6f0);border:1px solid #dde5d9}
+.wifi-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.wifi-title strong{font-size:17px}
+.wifi-badge{padding:5px 9px;border-radius:999px;background:var(--green);color:#fff;font-size:11px}
+.wifi-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.wifi-item{padding:12px 13px;border-radius:14px;background:#fff;border:1px solid #e6e4dc}
+.wifi-item small{display:block;color:var(--muted);margin-bottom:4px}
+.wifi-item b{font-size:16px;letter-spacing:.03em}
+.wifi-note{margin:11px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+
+.play-tabs{display:flex;gap:8px;margin-bottom:12px}
+.play-tab{
+  flex:1;border:1px solid var(--line);background:#faf7f1;color:var(--text);
+  padding:11px 14px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer
+}
+.play-tab.active{background:#7d846f;color:#fff;border-color:#7d846f}
+.interactive-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.select-card{min-height:126px;padding:15px;border-radius:18px;background:#faf7f1;border:1px solid #ece4d9;text-align:left;cursor:pointer;color:inherit;position:relative;transition:.18s}
+.select-card.active{background:linear-gradient(145deg,#807a68,#96917e);color:#fff;border-color:#4f5f4b;box-shadow:0 10px 22px rgba(79,95,75,.22)}
+.select-card .emoji{font-size:26px}
+.select-card h3{margin:9px 0 5px;font-size:16px}
+.select-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.select-card.active p{color:rgba(255,255,255,.78)}
+.select-card .status-pill{display:inline-block;margin-top:9px;padding:4px 8px;border-radius:999px;background:#ece6dc;color:var(--green);font-size:11px;font-weight:800}
+.select-card.active .status-pill{background:rgba(255,255,255,.16);color:#fff}
+
+.detail{margin-top:16px;padding:18px;border-radius:20px;background:#f4f6f1;border:1px solid #dde5d9}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.detail-title{display:flex;align-items:center;gap:10px}
+.detail-icon{font-size:29px}
+.detail h3{margin:0;font-size:20px;color:var(--green)}
+.detail-sub{margin:4px 0 0;color:var(--muted);font-size:12px}
+.type-tag{padding:5px 9px;border-radius:999px;background:var(--green);color:#fff;font-size:11px;white-space:nowrap}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.summary-item{padding:12px;border-radius:14px;background:#fff;border:1px solid #e4e4dc}
+.summary-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.summary-item strong{font-size:14px}
+.detail-section{padding:14px 0;border-top:1px solid #dfe5db}
+.detail-section h4{margin:0 0 8px;font-size:14px;color:var(--green)}
+.detail-section ul{margin:0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.75}
+.detail-section p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.alert-box{margin-top:8px;padding:12px 13px;border-radius:13px;background:#fff4de;color:#735d2e;font-size:12px;line-height:1.65}
+.alert-box.important{background:#fdeceb;color:#8b3f3a}
+.alert-box.info{background:#edf4fb;color:#41627a}
+
+.device-list{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fffdf9
+}
+.device-list details{padding:0;border-top:1px solid var(--line)}
+.device-list details:first-child{border-top:0}
+.device-list summary{
+  list-style:none;cursor:pointer;padding:16px;font-weight:800;background:#fffdf9;
+  display:flex;align-items:center;gap:10px
+}
+.device-list summary::-webkit-details-marker{display:none}
+.device-name{flex:1}
+.device-toggle{color:var(--green2);font-size:20px;line-height:1;transition:transform .18s}
+.device-list details[open] .device-toggle{transform:rotate(45deg)}
+.device-content{
+  padding:0 16px 14px 44px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+  background:#fffdf9
+}
+.device-content p{margin:0 0 8px}
+.device-content p:last-child{margin-bottom:0}
+
+.device-content .block-groups{
+  margin-top:0;
+}
+.device-content .block-group summary{
+  padding:7px 0;
+}
+.device-content .block-group:first-child summary{
+  padding-top:3px;
+}
+.device-content .block-body{
+  padding-bottom:12px;
+}
+.device-empty{padding:0;color:var(--muted);font-size:13px}
+
+
+.block-groups{margin-top:14px}
+.block-group{
+  border-top:1px solid #e8dfd3;
+}
+.block-group:first-child{border-top:0}
+.block-group details{padding:0}
+.block-group summary{
+  list-style:none;cursor:pointer;padding:14px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:800;color:#685d51
+}
+.block-group summary::-webkit-details-marker{display:none}
+.block-group summary:after{
+  content:"＋";font-size:19px;color:#9b8f80;transition:transform .18s
+}
+.block-group details[open] summary:after{transform:rotate(45deg)}
+.block-body{padding:0 0 15px}
+.block-list{margin:0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.8}
+.block-paragraph{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.block-info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.block-info{padding:12px;border-radius:14px;background:#fff;border:1px solid #e8dfd3}
+.block-info small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.block-info strong{font-size:14px;color:#65594e}
+.block-faq{padding:12px 13px;border-radius:14px;background:#fff;border:1px solid #e8dfd3;margin-bottom:8px}
+.block-faq b{display:block;margin-bottom:5px;color:#665b50}
+.block-faq p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.block-media{width:100%;display:block;border-radius:14px;margin-top:8px;border:1px solid #e8dfd3}
+.block-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:10px 13px;
+  border-radius:12px;background:#847d6c;color:#fff;text-decoration:none;font-size:13px;font-weight:800
+}
+
+/* content_blocks.block_type = table */
+.block-table-wrap{
+  width:100%;margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid #e8dfd3;border-radius:14px;background:#fff
+}
+.block-table{
+  width:100%;min-width:0;border-collapse:collapse;background:#fff
+}
+.block-table td{
+  padding:12px 13px;border-bottom:1px solid #eee6db;
+  color:var(--muted);font-size:13px;line-height:1.6;vertical-align:middle
+}
+.block-table tr:last-child td{border-bottom:0}
+.block-table td:first-child{font-weight:800;color:#65594e}
+.block-table.two-columns td:first-child{width:62%}
+.block-table.two-columns td:last-child,
+.block-table.three-columns td:last-child{
+  text-align:right;white-space:nowrap;font-weight:800;color:var(--green)
+}
+.block-table.three-columns td:first-child{width:42%}
+.block-table.three-columns td:nth-child(2){width:30%;text-align:center}
+@media(max-width:480px){
+  .block-table td{padding:11px 10px;font-size:12.5px}
+  .block-table.three-columns td:first-child{width:auto}
+  .block-table.three-columns td:nth-child(2){width:auto}
+}
+.checkout-alert{padding:18px;border-radius:20px;background:var(--warning-bg);border:1px solid #efd9ca}
+.alert-title{display:flex;align-items:center;gap:10px;color:var(--warning);font-weight:800;font-size:17px}
+.checkout-alert>p{margin:8px 0 0;color:#785949;font-size:13px;line-height:1.7}
+.reminders{display:grid;gap:10px;margin-top:14px}
+.reminder{position:relative;padding:14px 14px 14px 46px;border-radius:16px;background:#fff;border:1px solid #eadfd5;font-size:14px;line-height:1.6}
+.num{position:absolute;left:13px;top:13px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--warning);color:#fff;font-size:12px;font-weight:800}
+.reminder strong{display:block;margin-bottom:3px}
+.checkout-time{margin-top:14px;padding:14px;border-radius:15px;background:var(--warning);color:#fff;text-align:center}
+.checkout-time small{display:block;opacity:.8;margin-bottom:3px}
+.checkout-time strong{font-size:20px}
+
+.contact-box{padding:20px;border-radius:22px;background:linear-gradient(135deg,#4e5f4a,#73826e);color:#fff}
+.contact-box h2{font-size:23px}
+.contact-box p{margin:7px 0 0;opacity:.86;font-size:14px;line-height:1.6}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.action{min-height:52px;padding:12px;border-radius:15px;background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:14px}
+.action.dark{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.24)}
+
+
+.manual-toggle-all{
+  border:1px solid #e7ded2;background:#f6f0e7;color:#7b7064;
+  border-radius:999px;padding:8px 12px;font-size:12px;line-height:1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent
+}
+.manual-toggle-all:active{transform:scale(.97)}
+.manual-section-icon{
+  display:inline-flex;width:22px;justify-content:center;
+  margin-right:7px;font-size:17px
+}
+
+.manual-category{
+  padding:14px 0;
+  border-top:1px solid #ddd3c7;
+}
+.manual-category:first-of-type{border-top:0}
+.manual-category > summary{
+  display:flex;
+  align-items:center;
+  min-height:28px;
+}
+.manual-category-body{
+  padding:8px 0 2px 29px;
+}
+.manual-category-body .block-groups{
+  margin-top:0;
+}
+.manual-category-body .block-group{
+  border-top:1px solid rgba(221,211,199,.72);
+}
+.manual-category-body .block-group:first-child{
+  border-top:0;
+}
+.manual-category-body .block-group details{
+  padding:0;
+  border-top:0;
+}
+.manual-category-body .block-group summary{
+  padding:9px 0;
+  font-size:14px;
+  font-weight:750;
+}
+.manual-category-body .block-body{
+  padding:0 0 10px;
+}
+.manual{margin-top:30px;padding:22px 18px;border-radius:25px;background:#f1ebe2;border:1px solid #dfd5c7}
+.manual-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.manual-head p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.manual details{padding:14px 0;border-top:1px solid #ddd3c7}
+.manual details:first-of-type{border-top:0}
+.manual summary{cursor:pointer;list-style:none;font-weight:800}
+.manual summary::-webkit-details-marker{display:none}
+.manual summary:after{content:"＋";float:right;color:var(--green)}
+.manual details[open] summary:after{content:"－"}
+.manual ul,.manual p{color:var(--muted);font-size:14px;line-height:1.8}
+.manual ul{padding-left:21px}
+.price-list{display:grid;gap:9px;margin-top:12px}
+.price-item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px;border-radius:13px;background:#faf7f1;border:1px solid #eee6db}
+.price-item small{color:var(--muted)}
+.price-item strong{grid-row:1/3;grid-column:2;align-self:center;color:var(--green)}
+
+
+.back-to-top{
+  position:fixed;right:18px;bottom:22px;z-index:999;
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid #e5ddd2;background:#f8f4ed;color:#7b846e;
+  box-shadow:0 6px 18px rgba(67,54,42,.12);
+  display:grid;place-items:center;
+  font-size:24px;line-height:1;font-weight:700;
+  cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .25s ease,transform .25s ease,visibility .25s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-to-top.show{
+  opacity:1;visibility:visible;transform:translateY(0);
+}
+.back-to-top:hover{
+  box-shadow:0 8px 22px rgba(67,54,42,.16);
+  transform:translateY(-2px);
+}
+.back-to-top:active{
+  transform:scale(.95);
+}
+.back-to-top:focus-visible{
+  outline:3px solid rgba(123,132,110,.28);
+  outline-offset:3px;
+}
+@media(max-width:480px){
+  .back-to-top{right:16px;bottom:20px}
+}
+footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin-top:30px}
+@media(min-width:700px){
+  .mainmenu{grid-template-columns:repeat(2,1fr)}
+  .interactive-grid{grid-template-columns:repeat(4,1fr)}
+  .wifi-grid{grid-template-columns:repeat(2,1fr)}
+  .summary-grid{grid-template-columns:repeat(4,1fr)}
+  .hero{padding:38px}
+}
+
+/* ===== 互動式樓層平面圖 ===== */
+.floor-guide-card{overflow:hidden}
+.floor-tabs{display:flex;gap:6px;padding:5px;background:#f4f0e9;border-radius:999px;margin:2px 0 18px}
+.floor-tab{flex:1;appearance:none;border:0;border-radius:999px;padding:10px 8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.floor-tab.active{background:var(--text);color:#fff}
+.floor-meta{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:12px}
+.floor-name{font-size:18px;font-weight:800}.floor-hint{font-size:12px;color:var(--muted)}
+.floor-plan{display:grid;border:2px solid #cfc8bd;border-radius:18px;overflow:hidden;background:#fff;min-height:280px}
+.floor-space{appearance:none;-webkit-appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:5px;border:1px solid #cfc8bd;background:#f5eee4;color:var(--text);font:inherit;text-align:center}
+.floor-space.type-public,.floor-space.type-stairs{background:#ecefeb}
+.floor-space.type-corridor{background:#faf9f6;color:#9a9389}
+.floor-space.type-outdoor{background:#e8f0e3}
+.floor-space.type-water{background:#d9eef8;color:#315f73}
+.floor-space.type-service{background:#e5e0d8}
+.floor-space.type-parking{background:#e3e5e5}
+.floor-space.clickable{cursor:pointer;transition:background .18s ease,box-shadow .18s ease}
+.floor-space.clickable:hover{background:#f7e8d8}
+.floor-space.type-outdoor.clickable:hover{background:#dce9d5}
+.floor-space.type-water.clickable:hover{background:#cbe7f4}
+.floor-space.type-service.clickable:hover{background:#ddd5ca}
+.floor-space.type-parking.clickable:hover{background:#d7dada}
+.floor-space.clickable.active{background:#f3dfca;box-shadow:inset 0 0 0 3px #c98549;z-index:2}
+.floor-space.type-outdoor.clickable.active{background:#dbe8d4;box-shadow:inset 0 0 0 3px var(--green)}
+.floor-space.type-water.clickable.active{background:#c8e7f5;box-shadow:inset 0 0 0 3px #63a9c8}
+.floor-space.type-service.clickable.active{background:#ddd4c8;box-shadow:inset 0 0 0 3px #9a8772}
+.floor-space.type-parking.clickable.active{background:#d8dada;box-shadow:inset 0 0 0 3px #8d9696}
+.floor-space.not-clickable{cursor:default}
+.floor-space strong{font-size:14px;line-height:1.2}
+.floor-space small{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.2}
+.floor-stairs-lines{width:58%;height:24px;margin-bottom:5px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 4px,#bbb3a8 4px,#bbb3a8 5px)}
+.floor-info{margin-top:16px;padding:16px;border:1px solid #e9e1d6;border-radius:18px;background:#faf7f2;min-height:118px}
+.floor-info-kicker{color:#c98549;font-size:12px;font-weight:800;letter-spacing:.08em}.floor-info h3{margin:4px 0 7px;font-size:19px}.floor-info p{margin:0;color:#6d655c;font-size:14px;line-height:1.65}
+
+.floor-photo-button{
+  width:100%;
+  margin-top:14px;
+  border:1px solid #dfd6ca;
+  border-radius:14px;
+  background:#fff;
+  color:#655b51;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+.floor-photo-button span:last-child{
+  color:var(--green2);
+  font-size:18px;
+}
+.photo-modal{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:none;
+}
+.photo-modal.open{display:block}
+.photo-modal-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(31,28,25,.82);
+}
+.photo-modal-panel{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  background:#1f1c19;
+  color:#fff;
+}
+.photo-modal-header{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(255,255,255,.13);
+}
+.photo-modal-title{
+  min-width:0;
+}
+.photo-modal-title strong{
+  display:block;
+  font-size:16px;
+}
+.photo-modal-title span{
+  display:block;
+  margin-top:2px;
+  color:rgba(255,255,255,.68);
+  font-size:12px;
+}
+.photo-modal-close{
+  appearance:none;
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+}
+.photo-modal-stage{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  align-items:center;
+}
+.photo-modal-track{
+  width:100%;
+  height:100%;
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+.photo-modal-track::-webkit-scrollbar{display:none}
+.photo-modal-slide{
+  flex:0 0 100%;
+  height:100%;
+  margin:0;
+  padding:18px 18px 76px;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.photo-modal-slide img{
+  display:block;
+  width:100%;
+  max-width:940px;
+  max-height:72vh;
+  aspect-ratio:4/3;
+  object-fit:contain;
+  border-radius:16px;
+  background:#292521;
+}
+.photo-modal-slide figcaption{
+  width:min(100%,940px);
+  margin-top:10px;
+  color:rgba(255,255,255,.75);
+  font-size:13px;
+  line-height:1.5;
+  text-align:center;
+}
+.photo-modal-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+  width:44px;
+  height:44px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:50%;
+  background:rgba(31,28,25,.65);
+  color:#fff;
+  font-size:25px;
+  cursor:pointer;
+}
+.photo-modal-arrow.prev{left:14px}
+.photo-modal-arrow.next{right:14px}
+.photo-modal-footer{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:18px;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  pointer-events:none;
+}
+.photo-modal-count{
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(31,28,25,.72);
+  font-size:12px;
+}
+.photo-modal-dots{
+  display:flex;
+  gap:6px;
+}
+.photo-modal-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+}
+.photo-modal-dot.active{
+  width:17px;
+  border-radius:999px;
+  background:#fff;
+}
+body.photo-modal-open{overflow:hidden}
+@media(max-width:640px){
+  .photo-modal-panel{
+    inset:0;
+  }
+  .photo-modal-arrow{display:none}
+  .photo-modal-slide{
+    padding:14px 12px 76px;
+  }
+  .photo-modal-slide img{
+    max-height:68vh;
+    border-radius:13px;
+  }
+}
+
+.floor-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.floor-chip{padding:6px 9px;border:1px solid #e2d9ce;border-radius:999px;background:#fff;font-size:12px;color:#615950}
+.floor-empty{display:flex;align-items:center;justify-content:center;padding:30px;color:var(--muted);text-align:center}
+@media(max-width:420px){.floor-space strong{font-size:13px}.floor-space small{font-size:9px}}.floor-space strong{font-size:13px}.floor-space small{font-size:9px}}
+
+
+.test-version-badge{
+  position:fixed;left:14px;bottom:14px;z-index:9999;
+  padding:7px 10px;border-radius:999px;background:#2f2b27;color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.08em;
+  box-shadow:0 6px 20px rgba(0,0,0,.16)
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header id="hero" class="hero">
+  <img id="logo" class="logo" src="logo.png" alt="蒔裳秝景 Logo">
+  <h1 id="siteName">蒔裳秝景</h1>
+  <div id="siteNameEn" class="en">CHANCE VILLA 262</div>
+  <p id="intro" class="hero-copy"></p>
+  <div id="slogan" class="slogan"></div>
+  <div id="welcome" class="welcome"></div>
+</header>
+
+<div class="section-label">數位管家</div>
+<nav id="mainMenu" class="mainmenu"></nav>
+<div id="content"></div>
+<footer id="footer"></footer>
+</main>
+<button id="backToTop" class="back-to-top" type="button" aria-label="回到頁面頂端" title="回到頂端">↑</button>
+
+<script>
+const SHEET_ID="1u74DCEg4xv5mCWtZ6T8ccCgKIx0oc7Ogb7EsDj3BOeA";
+const FALLBACK_LOGO=document.querySelector("#logo")?.getAttribute("src")||"";
+const SHEETS=["site","navigation","stay","play","devices","guest_tools","manual","content_blocks","assets"];
+const FLOOR_SHEETS=["floor_config","floor_layout","floor_spaces"];
+const CACHE_VERSION="guide-test-floor-photo-modal-demo-v1";
+const CACHE_TTL=30*60*1000;
+
+const FALLBACK_FLOOR_CONFIG=[{"floor_id": "1F", "tab_label": "1F", "display_name": "1F 室內與戶外空間", "sort": 1, "visible": true, "rows": 8, "cols": 10, "default_space_id": "living"}, {"floor_id": "2F", "tab_label": "2F", "display_name": "2F 客房", "sort": 2, "visible": true, "rows": 8, "cols": 10, "default_space_id": "201"}, {"floor_id": "3F", "tab_label": "3F", "display_name": "3F 客房", "sort": 3, "visible": true, "rows": 8, "cols": 10, "default_space_id": "301"}];
+const FALLBACK_FLOOR_LAYOUT=[{"floor_id": "1F", "row_no": 1, "c1": "outdoor", "c2": "outdoor", "c3": "outdoor", "c4": "living", "c5": "living", "c6": "living", "c7": "living", "c8": "dining", "c9": "dining", "c10": "dining"}, {"floor_id": "1F", "row_no": 2, "c1": "outdoor", "c2": "outdoor", "c3": "outdoor", "c4": "living", "c5": "living", "c6": "living", "c7": "living", "c8": "dining", "c9": "dining", "c10": "dining"}, {"floor_id": "1F", "row_no": 3, "c1": "outdoor", "c2": "outdoor", "c3": "outdoor", "c4": "living", "c5": "living", "c6": "living", "c7": "living", "c8": "kitchen", "c9": "kitchen", "c10": "kitchen"}, {"floor_id": "1F", "row_no": 4, "c1": "outdoor", "c2": "outdoor", "c3": "outdoor", "c4": "living", "c5": "living", "c6": "living", "c7": "living", "c8": "kitchen", "c9": "kitchen", "c10": "kitchen"}, {"floor_id": "1F", "row_no": 5, "c1": "garden", "c2": "garden", "c3": "garden", "c4": "corridor1", "c5": "corridor1", "c6": "corridor1", "c7": "corridor1", "c8": "corridor1", "c9": "corridor1", "c10": "corridor1"}, {"floor_id": "1F", "row_no": 6, "c1": "garden", "c2": "garden", "c3": "garden", "c4": "entrance", "c5": "entrance", "c6": "stairs1", "c7": "stairs1", "c8": "wc1", "c9": "wc1", "c10": "wc1"}, {"floor_id": "1F", "row_no": 7, "c1": "garden", "c2": "garden", "c3": "garden", "c4": "entrance", "c5": "entrance", "c6": "stairs1", "c7": "stairs1", "c8": "wc1", "c9": "wc1", "c10": "wc1"}, {"floor_id": "1F", "row_no": 8, "c1": "garden", "c2": "garden", "c3": "garden", "c4": "entrance", "c5": "entrance", "c6": "stairs1", "c7": "stairs1", "c8": "wc1", "c9": "wc1", "c10": "wc1"}, {"floor_id": "2F", "row_no": 1, "c1": "201", "c2": "201", "c3": "201", "c4": "201", "c5": "201", "c6": "202", "c7": "202", "c8": "202", "c9": "202", "c10": "202"}, {"floor_id": "2F", "row_no": 2, "c1": "201", "c2": "201", "c3": "201", "c4": "201", "c5": "201", "c6": "202", "c7": "202", "c8": "202", "c9": "202", "c10": "202"}, {"floor_id": "2F", "row_no": 3, "c1": "201", "c2": "201", "c3": "201", "c4": "201", "c5": "201", "c6": "202", "c7": "202", "c8": "202", "c9": "202", "c10": "202"}, {"floor_id": "2F", "row_no": 4, "c1": "stairs2", "c2": "stairs2", "c3": "corridor2", "c4": "corridor2", "c5": "corridor2", "c6": "corridor2", "c7": "corridor2", "c8": "corridor2", "c9": "corridor2", "c10": "corridor2"}, {"floor_id": "2F", "row_no": 5, "c1": "stairs2", "c2": "stairs2", "c3": "corridor2", "c4": "corridor2", "c5": "corridor2", "c6": "corridor2", "c7": "corridor2", "c8": "corridor2", "c9": "corridor2", "c10": "corridor2"}, {"floor_id": "2F", "row_no": 6, "c1": "stairs2", "c2": "stairs2", "c3": "203", "c4": "203", "c5": "203", "c6": "203", "c7": "203", "c8": "203", "c9": "203", "c10": "203"}, {"floor_id": "2F", "row_no": 7, "c1": "stairs2", "c2": "stairs2", "c3": "203", "c4": "203", "c5": "203", "c6": "203", "c7": "203", "c8": "203", "c9": "203", "c10": "203"}, {"floor_id": "2F", "row_no": 8, "c1": "stairs2", "c2": "stairs2", "c3": "203", "c4": "203", "c5": "203", "c6": "203", "c7": "203", "c8": "203", "c9": "203", "c10": "203"}, {"floor_id": "3F", "row_no": 1, "c1": "301", "c2": "301", "c3": "301", "c4": "301", "c5": "301", "c6": "301", "c7": "301", "c8": "301", "c9": "301", "c10": "301"}, {"floor_id": "3F", "row_no": 2, "c1": "301", "c2": "301", "c3": "301", "c4": "301", "c5": "301", "c6": "301", "c7": "301", "c8": "301", "c9": "301", "c10": "301"}, {"floor_id": "3F", "row_no": 3, "c1": "stairs3", "c2": "stairs3", "c3": "stairs3", "c4": "302", "c5": "302", "c6": "302", "c7": "302", "c8": "302", "c9": "302", "c10": "302"}, {"floor_id": "3F", "row_no": 4, "c1": "stairs3", "c2": "stairs3", "c3": "stairs3", "c4": "302", "c5": "302", "c6": "302", "c7": "302", "c8": "302", "c9": "302", "c10": "302"}, {"floor_id": "3F", "row_no": 5, "c1": "stairs3", "c2": "stairs3", "c3": "stairs3", "c4": "302", "c5": "302", "c6": "302", "c7": "302", "c8": "302", "c9": "302", "c10": "302"}, {"floor_id": "3F", "row_no": 6, "c1": "corridor3", "c2": "corridor3", "c3": "corridor3", "c4": "corridor3", "c5": "corridor3", "c6": "corridor3", "c7": "corridor3", "c8": "corridor3", "c9": "corridor3", "c10": "corridor3"}, {"floor_id": "3F", "row_no": 7, "c1": "303", "c2": "303", "c3": "303", "c4": "303", "c5": "303", "c6": "303", "c7": "balcony", "c8": "balcony", "c9": "balcony", "c10": "balcony"}, {"floor_id": "3F", "row_no": 8, "c1": "303", "c2": "303", "c3": "303", "c4": "303", "c5": "303", "c6": "303", "c7": "balcony", "c8": "balcony", "c9": "balcony", "c10": "balcony"}];
+const FALLBACK_FLOOR_SPACES=[{"floor_id": "1F", "space_id": "outdoor", "name": "戶外休憩區", "subtitle": "OUTDOOR", "type": "outdoor", "clickable": true, "description": "一樓戶外休憩空間，可在此放鬆或欣賞周邊景色。", "tags": "戶外空間｜休憩區", "visible": true}, {"floor_id": "1F", "space_id": "garden", "name": "庭院", "subtitle": "GARDEN", "type": "outdoor", "clickable": true, "description": "民宿一樓庭院空間。", "tags": "戶外空間｜庭院", "visible": true}, {"floor_id": "1F", "space_id": "living", "name": "客廳", "subtitle": "LIVING", "type": "public", "clickable": true, "description": "入住後主要的共同休息空間。", "tags": "公共空間｜沙發｜冷氣", "visible": true}, {"floor_id": "1F", "space_id": "dining", "name": "餐廳", "subtitle": "DINING", "type": "public", "clickable": true, "description": "共同用餐區域，使用後請協助維持整潔。", "tags": "公共空間｜餐桌", "visible": true}, {"floor_id": "1F", "space_id": "kitchen", "name": "廚房", "subtitle": "KITCHEN", "type": "public", "clickable": true, "description": "提供飲水與簡易加熱設備。", "tags": "飲水機｜微波爐", "visible": true}, {"floor_id": "1F", "space_id": "corridor1", "name": "走廊", "subtitle": "", "type": "corridor", "clickable": false, "description": "", "tags": "", "visible": true}, {"floor_id": "1F", "space_id": "entrance", "name": "玄關", "subtitle": "ENTRY", "type": "public", "clickable": false, "description": "主要出入口及鞋履整理區。", "tags": "出入口", "visible": true}, {"floor_id": "1F", "space_id": "stairs1", "name": "樓梯", "subtitle": "UP", "type": "stairs", "clickable": false, "description": "由此通往二樓。", "tags": "通往2F", "visible": true}, {"floor_id": "1F", "space_id": "wc1", "name": "公共廁所", "subtitle": "WC", "type": "public", "clickable": true, "description": "一樓公共廁所。", "tags": "公共空間", "visible": true}, {"floor_id": "2F", "space_id": "201", "name": "201", "subtitle": "雙人房", "type": "room", "clickable": true, "description": "二樓左側客房。", "tags": "雙人房｜獨立衛浴", "visible": true}, {"floor_id": "2F", "space_id": "202", "name": "202", "subtitle": "四人房", "type": "room", "clickable": true, "description": "二樓右側客房。", "tags": "四人房｜獨立衛浴", "visible": true}, {"floor_id": "2F", "space_id": "stairs2", "name": "樓梯", "subtitle": "UP / DOWN", "type": "stairs", "clickable": false, "description": "可往一樓或三樓。", "tags": "通往1F｜通往3F", "visible": true}, {"floor_id": "2F", "space_id": "corridor2", "name": "走廊", "subtitle": "", "type": "corridor", "clickable": false, "description": "", "tags": "", "visible": true}, {"floor_id": "2F", "space_id": "203", "name": "203", "subtitle": "四人房", "type": "room", "clickable": true, "description": "位於二樓後側的客房。", "tags": "四人房", "visible": true}, {"floor_id": "3F", "space_id": "301", "name": "301", "subtitle": "雙人房", "type": "room", "clickable": true, "description": "位於三樓前側的客房。", "tags": "雙人房", "visible": true}, {"floor_id": "3F", "space_id": "stairs3", "name": "樓梯", "subtitle": "DOWN", "type": "stairs", "clickable": false, "description": "由此返回二樓。", "tags": "通往2F", "visible": true}, {"floor_id": "3F", "space_id": "302", "name": "302", "subtitle": "四人房", "type": "room", "clickable": true, "description": "位於三樓右側的客房。", "tags": "四人房", "visible": true}, {"floor_id": "3F", "space_id": "corridor3", "name": "走廊", "subtitle": "", "type": "corridor", "clickable": false, "description": "", "tags": "", "visible": true}, {"floor_id": "3F", "space_id": "303", "name": "303", "subtitle": "四人房", "type": "room", "clickable": true, "description": "位於三樓後側的客房。", "tags": "四人房", "visible": true}, {"floor_id": "3F", "space_id": "balcony", "name": "陽台", "subtitle": "BALCONY", "type": "outdoor", "clickable": true, "description": "三樓戶外空間。", "tags": "戶外空間", "visible": true}];
+
+const FLOOR_PHOTO_MODAL_DEMO={"pool": [["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23d9eef8%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%2363a9c8%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E%E6%B3%B3%E6%B1%A0%E7%85%A7%E7%89%87%201%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E%E5%BD%88%E7%AA%97%E5%85%A8%E8%9E%A2%E5%B9%95%E7%9B%B8%E7%B0%BF%E7%A4%BA%E6%84%8F%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "泳池空間示意"], ["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23cfe8f4%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%234f97b7%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E%E6%B3%B3%E6%B1%A0%E7%85%A7%E7%89%87%202%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E%E6%89%8B%E6%A9%9F%E5%B7%A6%E5%8F%B3%E6%BB%91%E5%8B%95%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "泳池另一角度示意"], ["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23e1f2f9%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%2379b8d2%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E%E6%B3%B3%E6%B1%A0%E7%85%A7%E7%89%87%203%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E%E9%9B%BB%E8%85%A6%E5%8F%AF%E9%BB%9E%E5%B7%A6%E5%8F%B3%E7%AE%AD%E9%A0%AD%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "泳池夜間氛圍示意"]], "living": [["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23eeeae3%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%23b8aa98%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E%E5%AE%A2%E5%BB%B3%E7%85%A7%E7%89%87%201%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E%E9%BB%9E%E6%9F%A5%E7%9C%8B%E7%85%A7%E7%89%87%E5%BE%8C%E9%96%8B%E5%95%9F%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "客廳空間示意"], ["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23f4eee5%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%23c4a982%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E%E5%AE%A2%E5%BB%B3%E7%85%A7%E7%89%87%202%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E%E4%B8%8D%E5%A2%9E%E5%8A%A0%E5%8E%9F%E9%A0%81%E9%9D%A2%E9%AB%98%E5%BA%A6%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "客廳另一角度示意"]], "201": [["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23f5eee4%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%23cfae83%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E201%20%E6%88%BF%E7%85%A7%E7%89%87%201%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E4%3A3%20%E7%9B%B8%E7%89%87%E6%AF%94%E4%BE%8B%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "201 房型示意"], ["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23efe6da%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%23bca182%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E201%20%E6%88%BF%E7%85%A7%E7%89%87%202%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3EESC%20%E6%88%96%E9%BB%9E%20X%20%E9%97%9C%E9%96%89%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "201 房內空間示意"], ["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23f8f2e9%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20420%20C150%20350%20280%20500%20430%20415%20C560%20340%20660%20400%20800%20330%20L800%20600%20L0%20600Z%22%20fill%3D%22%23d3b793%22%20opacity%3D%22.35%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22125%22%20r%3D%2262%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2270%22%20y%3D%2275%22%20width%3D%22660%22%20height%3D%22450%22%20rx%3D%2234%22%20fill%3D%22%23fff%22%20opacity%3D%22.32%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%234b453e%22%3E201%20%E6%88%BF%E7%85%A7%E7%89%87%203%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22400%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%236e675e%22%3E%E4%B8%8B%E6%96%B9%E9%A1%AF%E7%A4%BA%E5%BC%B5%E6%95%B8%3C/text%3E%0A%20%20%20%20%3C/svg%3E", "201 衛浴空間示意"]]};
+
+function esc(v=""){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]))}
+function bool(v){return v===true||String(v).toLowerCase()==="true"||String(v)==="1"}
+function num(v,d=9999){const n=Number(v);return Number.isFinite(n)?n:d}
+function visible(rows){return rows.filter(r=>r.visible===""||r.visible==null||bool(r.visible))}
+function group(rows,key){return rows.reduce((a,r)=>((a[r[key]||""]??=[]).push(r),a),{})}
+function cfgMap(rows){return Object.fromEntries(rows.filter(r=>r.key).map(r=>[String(r.key),r.value??""]))}
+function lines(v=""){return String(v||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function cacheKey(name){return `${CACHE_VERSION}:${SHEET_ID}:${name}`}
+
+function readSheetCache(name){
+  try{
+    const raw=localStorage.getItem(cacheKey(name));
+    if(!raw)return null;
+    const saved=JSON.parse(raw);
+    return saved&&Array.isArray(saved.rows)?saved:null;
+  }catch(e){return null}
+}
+function writeSheetCache(name,rows){
+  try{localStorage.setItem(cacheKey(name),JSON.stringify({savedAt:Date.now(),rows}))}catch(e){}
+}
+async function fetchSheet(name){
+  const cacheBust=Date.now();
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(name)}&headers=1&_=${cacheBust}`;
+  const res=await fetch(url,{cache:"no-store"});
+  if(!res.ok)throw new Error(`${name} 讀取失敗`);
+  const text=await res.text(),s=text.indexOf("{"),e=text.lastIndexOf("}");
+  if(s<0||e<0)throw new Error(`${name} 格式錯誤`);
+  const data=JSON.parse(text.slice(s,e+1));
+  const cols=data.table.cols.map(c=>c.label||c.id);
+  return data.table.rows.map(r=>{
+    const o={};
+    cols.forEach((c,i)=>o[c]=r.c[i]?r.c[i].v:"");
+    return o;
+  });
+}
+async function loadSheet(name){
+  return fetchSheet(name);
+}
+function clearOldGuideCaches(){
+  try{
+    Object.keys(localStorage).forEach(key=>{
+      if(key.includes(`:${SHEET_ID}:`)&&!key.startsWith(`${CACHE_VERSION}:`))localStorage.removeItem(key);
+    });
+  }catch(e){}
+}
+clearOldGuideCaches();
+document.addEventListener('DOMContentLoaded',initPhotoModal);
+
+function renderHero(cfg){
+  document.title=`${cfg.site_name||"蒔裳秝景"}｜數位管家`;
+  siteName.textContent=cfg.site_name||"蒔裳秝景";
+  siteNameEn.textContent=(cfg.site_name_en||"Chance Villa262").toUpperCase();
+  intro.textContent=cfg.intro||"";
+  slogan.textContent=cfg.slogan||"";
+  welcome.textContent=cfg.welcome_text||"";
+}
+
+function renderStay(section,rows){
+  const items=visible(rows).sort((a,b)=>num(a.sort)-num(b.sort));
+  const cards=items.filter(r=>r.type==="card");
+  const rowItems=items.filter(r=>r.type==="row");
+  const wifi=items.filter(r=>r.type==="wifi");
+
+  const rowsHtml=rowItems.length?`
+    <div class="stay-rows">
+      ${rowItems.map(r=>`
+        <div class="stay-row">
+          <div class="stay-row-icon">${esc(r.icon||"ℹ️")}</div>
+          <div class="stay-row-body">
+            <div class="stay-row-title">${esc(r.title||"")}</div>
+            ${(r.description||r.value)?`<div class="stay-row-description">${esc(r.description||r.value)}</div>`:""}
+          </div>
+          ${r.badge?`<span class="stay-row-badge">${esc(r.badge)}</span>`:""}
+        </div>
+      `).join("")}
+    </div>
+  `:"";
+
+  return `<section id="${esc(section.section_id)}" class="card">
+    <div class="head"><h2>${esc(section.title)}</h2><span class="badge">${esc(section.subtitle||"")}</span></div>
+    <div class="notice">晚間 22:00 至翌日 08:00 請保持安靜；室內全面禁菸。</div>
+    <div class="stats">${cards.map(s=>`<div class="stat ${esc(s.emphasis||"normal")}"><small>${esc(s.title)}</small><strong>${esc(s.value)}</strong></div>`).join("")}</div>
+    ${rowsHtml}
+    ${wifi.map(w=>`<div class="wifi-card">
+      <div class="wifi-title"><strong>${esc(w.icon||"📶")} ${esc(w.title)}</strong><span class="wifi-badge">${esc(w.badge||"Wi‑Fi")}</span></div>
+      <div class="wifi-grid">
+        <div class="wifi-item"><small>Wi‑Fi 帳號</small><b>${esc(w.ssid_rule||"")}</b></div>
+        <div class="wifi-item"><small>Wi‑Fi 密碼</small><b>${esc(w.password||"")}</b></div>
+      </div>
+      ${w.description?`<p class="wifi-note">${esc(w.description)}</p>`:""}
+    </div>`).join("")}
+  </section>`;
+}
+
+function playSummaries(row){
+  const result=[];
+  for(let i=1;i<=4;i++){
+    const label=row[`summary${i}_label`],value=row[`summary${i}_value`];
+    if(label||value)result.push({label,value});
+  }
+  return result;
+}
+
+function ownerBlocks(blockRows,ownerType,ownerId){
+  return visible(blockRows)
+    .filter(b=>String(b.owner_type)===String(ownerType)&&String(b.owner_id)===String(ownerId))
+    .sort((a,b)=>num(a.sort)-num(b.sort));
+}
+
+function renderBlockItems(rows){
+  const type=String(rows[0]?.block_type||"bullet");
+
+  if(type==="info"){
+    return `<div class="block-info-grid">${rows.map(r=>`
+      <div class="block-info"><small>${esc(r.title||"資訊")}</small><strong>${esc(r.content||r.extra||"")}</strong></div>
+    `).join("")}</div>`;
+  }
+
+  if(type==="faq"){
+    return rows.map(r=>`<div class="block-faq"><b>${esc(r.title||"常見問題")}</b><p>${esc(r.content||"")}</p></div>`).join("");
+  }
+
+  if(type==="alert"){
+    return rows.map(r=>`<div class="alert-box ${esc(r.style||"")}">${esc(r.content||r.title||"")}</div>`).join("");
+  }
+
+  if(type==="image"){
+    return rows.map(r=>r.media_url?`<img class="block-media" src="${esc(r.media_url)}" alt="${esc(r.title||"圖片")}" loading="lazy">`:"").join("");
+  }
+
+  if(type==="video"){
+    return rows.map(r=>r.media_url?`
+      <a class="block-link" href="${esc(r.media_url)}" target="_blank" rel="noopener">▶ ${esc(r.title||"觀看教學影片")}</a>
+    `:"").join("");
+  }
+
+  if(type==="link"){
+    return rows.map(r=>r.media_url?`
+      <a class="block-link" href="${esc(r.media_url)}" target="_blank" rel="noopener">${esc(r.title||"開啟連結")} ›</a>
+    `:"").join("");
+  }
+
+  if(type==="table"){
+    const hasExtra=rows.some(r=>String(r.extra||"").trim());
+    const columnClass=hasExtra?"three-columns":"two-columns";
+
+    return `<div class="block-table-wrap">
+      <table class="block-table ${columnClass}">
+        <tbody>
+          ${rows.map(r=>`<tr>
+            <td>${esc(r.title||"")}</td>
+            <td>${esc(r.content||"")}</td>
+            ${hasExtra?`<td>${esc(r.extra||"")}</td>`:""}
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>`;
+  }
+
+  if(type==="paragraph"){
+    return rows.map(r=>`<p class="block-paragraph">${esc(r.content||"")}</p>`).join("");
+  }
+
+  return `<ul class="block-list">${rows.map(r=>`<li>${r.title?`<strong>${esc(r.title)}</strong>${r.content?"：":""}`:""}${esc(r.content||"")}</li>`).join("")}</ul>`;
+}
+
+function renderFlexibleBlocks(blockRows,ownerType,ownerId,defaultOpenTitle="",autoOpenFirst=false){
+  const rows=ownerBlocks(blockRows,ownerType,ownerId);
+  if(!rows.length)return `<div class="device-empty">目前尚未建立此分類的詳細內容。</div>`;
+
+  const grouped=group(rows,"section_title");
+  const infoRows=rows.filter(r=>r.block_type==="info");
+  const nonInfoGroups=Object.entries(grouped).filter(([title,list])=>!list.every(r=>r.block_type==="info"));
+
+  return `
+    ${infoRows.length?renderBlockItems(infoRows):""}
+    <div class="block-groups">
+      ${nonInfoGroups.map(([title,list],groupIndex)=>{
+        const open=bool(list[0]?.open_by_default)
+          ||String(title)===String(defaultOpenTitle)
+          ||(autoOpenFirst&&groupIndex===0);
+        return `<div class="block-group"><details ${open?"open":""}>
+          <summary>${esc(title||"詳細說明")}</summary>
+          <div class="block-body">${renderBlockItems(list)}</div>
+        </details></div>`;
+      }).join("")}
+    </div>`;
+}
+
+function renderPlaySection(section){
+  return `<section id="${esc(section.section_id)}" class="card play-section">
+    <div class="head"><h2>${esc(section.title)}</h2><span class="badge">${esc(section.subtitle||"")}</span></div>
+    <div class="play-tabs">
+      <button class="play-tab active" data-category="facility">公共設施</button>
+      <button class="play-tab" data-category="rental">租借項目</button>
+    </div>
+    <div class="interactive-grid"></div>
+    <div class="detail"></div>
+  </section>`;
+}
+function bindPlay(sectionEl,rows,blockRows){
+  const all=visible(rows).sort((a,b)=>num(a.sort)-num(b.sort));
+  let category=all.some(x=>x.category==="facility")?"facility":"rental";
+  let selected=all.find(x=>x.category===category)?.play_id||"";
+  const grid=sectionEl.querySelector(".interactive-grid");
+  const detail=sectionEl.querySelector(".detail");
+
+  function renderCards(){
+    const filtered=all.filter(x=>x.category===category);
+    if(!filtered.some(x=>String(x.play_id)===String(selected)))selected=filtered[0]?.play_id||"";
+    grid.innerHTML=filtered.map(x=>`<button class="select-card ${String(x.play_id)===String(selected)?"active":""}" data-id="${esc(x.play_id)}">
+      <div class="emoji">${esc(x.icon||"")}</div>
+      <h3>${esc(x.name)}</h3>
+      <p>${esc(x.short_description||"")}</p>
+      ${x.status_label?`<span class="status-pill">${esc(x.status_label)}</span>`:""}
+    </button>`).join("");
+
+    grid.querySelectorAll(".select-card").forEach(btn=>btn.addEventListener("click",()=>{
+      selected=btn.dataset.id;
+      renderCards();
+      renderDetail();
+      detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }));
+  }
+
+  function renderDetail(){
+    const x=all.find(r=>String(r.play_id)===String(selected));
+    if(!x){detail.innerHTML="";return}
+
+    detail.innerHTML=`<div class="detail-head">
+      <div class="detail-title">
+        <span class="detail-icon">${esc(x.icon||"")}</span>
+        <div><h3>${esc(x.name)}</h3><div class="detail-sub">${esc(x.short_description||"")}</div></div>
+      </div>
+      ${x.status_label?`<span class="type-tag">${esc(x.status_label)}</span>`:""}
+    </div>
+    ${renderFlexibleBlocks(blockRows,"play",x.play_id,x.default_open_block||"")}`;
+  }
+
+  sectionEl.querySelectorAll(".play-tab").forEach(tab=>tab.addEventListener("click",()=>{
+    sectionEl.querySelectorAll(".play-tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    category=tab.dataset.category;
+    selected=all.find(x=>x.category===category)?.play_id||"";
+    renderCards();
+    renderDetail();
+  }));
+
+  renderCards();
+  renderDetail();
+}
+
+function renderDevices(section,rows,blockRows){
+  const items=visible(rows).sort((a,b)=>num(a.sort)-num(b.sort));
+
+  return `<section id="${esc(section.section_id)}" class="card">
+    <div class="head">
+      <h2>${esc(section.title)}</h2>
+      <span class="badge">${esc(section.subtitle||"")}</span>
+    </div>
+
+    <div class="device-list">
+      ${items.map(x=>`<details>
+        <summary>
+          <span>${esc(x.icon||"")}</span>
+          <span class="device-name">${esc(x.name)}</span>
+          <span class="device-toggle">＋</span>
+        </summary>
+
+        <div class="device-content">
+          ${renderFlexibleBlocks(blockRows,"device",x.device_id,x.default_open_block||"",true)}
+        </div>
+      </details>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderCheckout(section,rows){
+  const data=visible(rows.filter(r=>r.type==="checkout")).sort((a,b)=>num(a.sort)-num(b.sort));
+  const standard=data.filter(r=>r.emphasis!=="time");
+  const time=data.find(r=>r.emphasis==="time");
+  return `<section id="${esc(section.section_id)}" class="card">
+    <div class="head"><h2>${esc(section.title)}</h2><span class="badge">${esc(section.subtitle||"")}</span></div>
+    <div class="checkout-alert">
+      <div class="alert-title">⚠️ 離開前請再次確認</div>
+      <p>為避免遺失物品或產生額外費用，退房前請依序確認下列事項。</p>
+      <div class="reminders">${standard.map(r=>`<div class="reminder"><span class="num">${esc(r.step_no)}</span><strong>${esc(r.title)}</strong>${esc(r.content)}</div>`).join("")}</div>
+      ${time?`<div class="checkout-time"><small>${esc(time.title)}</small><strong>${esc(time.content)}</strong></div>`:""}
+    </div>
+  </section>`;
+}
+function actionHref(a){
+  const t=String(a.action_type||""),v=String(a.value||"");
+  if(t==="tel")return `tel:${v}`;
+  if(t==="email")return `mailto:${v}`;
+  if(t==="section")return `#${v}`;
+  return v;
+}
+function renderContact(section,rows){
+  const actions=visible(rows.filter(r=>r.type==="action")).sort((a,b)=>num(a.sort)-num(b.sort)).filter(a=>a.value);
+  return `<section id="${esc(section.section_id)}" class="contact-box">
+    <h2>${esc(section.title)}</h2>
+    <p>入住期間有任何問題，都可以透過下方方式聯絡我們。</p>
+    <div class="actions">${actions.map((a,i)=>{
+      const target=String(a.open_mode)==="new_tab"?' target="_blank" rel="noopener"':"";
+      return `<a class="action ${i>1?"dark":""}" href="${esc(actionHref(a))}"${target}>${esc(a.icon||"")} ${esc(a.title)}</a>`;
+    }).join("")}</div>
+  </section>`;
+}
+
+function renderManual(section,manualRows,blockRows){
+  const categories=visible(manualRows).sort((a,b)=>num(a.sort)-num(b.sort));
+
+  return `<section id="${esc(section.section_id)}" class="manual">
+    <div class="manual-head">
+      <div>
+        <h2>${esc(section.title)}</h2>
+        <p>${esc(section.subtitle||"")}</p>
+      </div>
+      ${categories.length?`<button class="manual-toggle-all" type="button" aria-expanded="false">展開全部</button>`:""}
+    </div>
+
+    ${categories.length
+      ? categories.map((category,index)=>`
+        <details class="manual-category" ${index===0?"open":""}>
+          <summary>
+            <span class="manual-section-icon">${esc(category.icon||"")}</span>
+            ${esc(category.title)}
+          </summary>
+          <div class="manual-category-body">
+            ${renderFlexibleBlocks(blockRows,"manual",category.manual_id,"",true)}
+          </div>
+        </details>
+      `).join("")
+      : `<div class="device-empty">目前尚未建立入住手冊分類。</div>`}
+  </section>`;
+}
+
+
+
+function floorGridFromLayout(layoutRows,floor){
+  const selected=layoutRows
+    .filter(r=>String(r.floor_id)===String(floor.floor_id))
+    .sort((a,b)=>num(a.row_no)-num(b.row_no));
+
+  const rows=Math.max(1,selected.length);
+  let cols=1;
+  selected.forEach(r=>{
+    Object.keys(r).forEach(key=>{
+      const match=String(key).match(/^c(\d+)$/);
+      if(match&&String(r[key]||"").trim())cols=Math.max(cols,Number(match[1]));
+    });
+  });
+
+  return Array.from({length:rows},(_,ri)=>{
+    const r=selected[ri]||{};
+    return Array.from({length:cols},(_,ci)=>String(r[`c${ci+1}`]||"").trim());
+  });
+}
+
+function floorBounds(grid){
+  const result={};
+  grid.forEach((row,r)=>row.forEach((id,c)=>{
+    if(!id)return;
+    if(!result[id])result[id]={minR:r,maxR:r,minC:c,maxC:c};
+    else{
+      result[id].minR=Math.min(result[id].minR,r);
+      result[id].maxR=Math.max(result[id].maxR,r);
+      result[id].minC=Math.min(result[id].minC,c);
+      result[id].maxC=Math.max(result[id].maxC,c);
+    }
+  }));
+  return result;
+}
+
+function renderFloorGuide(section){
+  return `<section id="${esc(section.section_id)}" class="card floor-guide-card">
+    <div class="head"><h2>${esc(section.title)}</h2><span class="badge">${esc(section.subtitle||"")}</span></div>
+    <div class="floor-tabs" role="tablist" aria-label="樓層切換"></div>
+    <div class="floor-meta"><div class="floor-name"></div><div class="floor-hint">點選有資訊的空間</div></div>
+    <div class="floor-plan" aria-live="polite"></div>
+    <div class="floor-info" aria-live="polite"></div>
+  </section>`;
+}
+
+
+function modalPhotoItems(item){
+  return FLOOR_PHOTO_MODAL_DEMO[String(item?.space_id||"")]||[];
+}
+
+function floorPhotoModalButtonHtml(item){
+  const photos=modalPhotoItems(item);
+  if(!photos.length)return "";
+  return `<button class="floor-photo-button" type="button" data-open-photo-modal="${esc(item.space_id)}">
+    <span>查看照片（${photos.length}）</span>
+    <span aria-hidden="true">›</span>
+  </button>`;
+}
+
+function bindFloorPhotoModalButton(container,item){
+  const button=container.querySelector("[data-open-photo-modal]");
+  if(!button)return;
+  button.addEventListener("click",()=>openPhotoModal(item));
+}
+
+let photoModalState={items:[],index:0,title:""};
+function photoModalEls(){
+  return {
+    modal:document.getElementById("photoModal"),
+    title:document.getElementById("photoModalTitle"),
+    subtitle:document.getElementById("photoModalSubtitle"),
+    track:document.getElementById("photoModalTrack"),
+    count:document.getElementById("photoModalCount"),
+    dots:document.getElementById("photoModalDots")
+  };
+}
+function updatePhotoModal(index,scroll=false){
+  const els=photoModalEls();
+  const max=Math.max(photoModalState.items.length-1,0);
+  photoModalState.index=Math.max(0,Math.min(max,index));
+  els.count.textContent=`${photoModalState.index+1} / ${photoModalState.items.length}`;
+  [...els.dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===photoModalState.index));
+  if(scroll){
+    els.track.children[photoModalState.index]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});
+  }
+}
+function openPhotoModal(item){
+  const items=modalPhotoItems(item);
+  if(!items.length)return;
+  photoModalState={items,index:0,title:item.name||item.space_id};
+  const els=photoModalEls();
+  els.title.textContent=photoModalState.title;
+  els.subtitle.textContent=`共 ${items.length} 張照片`;
+  els.track.innerHTML=items.map((photo,index)=>`<figure class="photo-modal-slide">
+    <img src="${esc(photo[0])}" alt="${esc(photoModalState.title)}照片 ${index+1}">
+    ${photo[1]?`<figcaption>${esc(photo[1])}</figcaption>`:""}
+  </figure>`).join("");
+  els.dots.innerHTML=items.map((_,i)=>`<span class="photo-modal-dot ${i===0?"active":""}"></span>`).join("");
+  els.modal.classList.add("open");
+  els.modal.setAttribute("aria-hidden","false");
+  document.body.classList.add("photo-modal-open");
+  els.track.scrollLeft=0;
+  updatePhotoModal(0,false);
+  document.getElementById("photoModalClose")?.focus();
+}
+function closePhotoModal(){
+  const els=photoModalEls();
+  els.modal.classList.remove("open");
+  els.modal.setAttribute("aria-hidden","true");
+  document.body.classList.remove("photo-modal-open");
+}
+function initPhotoModal(){
+  const els=photoModalEls();
+  document.getElementById("photoModalClose")?.addEventListener("click",closePhotoModal);
+  document.querySelector("[data-close-photo-modal]")?.addEventListener("click",closePhotoModal);
+  document.querySelector(".photo-modal-arrow.prev")?.addEventListener("click",()=>updatePhotoModal(photoModalState.index-1,true));
+  document.querySelector(".photo-modal-arrow.next")?.addEventListener("click",()=>updatePhotoModal(photoModalState.index+1,true));
+  let ticking=false;
+  els.track?.addEventListener("scroll",()=>{
+    if(ticking)return;
+    ticking=true;
+    requestAnimationFrame(()=>{
+      const width=Math.max(els.track.clientWidth,1);
+      updatePhotoModal(Math.round(els.track.scrollLeft/width),false);
+      ticking=false;
+    });
+  },{passive:true});
+  document.addEventListener("keydown",event=>{
+    if(!els.modal.classList.contains("open"))return;
+    if(event.key==="Escape")closePhotoModal();
+    if(event.key==="ArrowLeft")updatePhotoModal(photoModalState.index-1,true);
+    if(event.key==="ArrowRight")updatePhotoModal(photoModalState.index+1,true);
+  });
+}
+
+function bindFloorGuide(sectionEl,configRows,layoutRows,spaceRows){
+  const floors=visible(configRows).sort((a,b)=>num(a.sort)-num(b.sort));
+  const allSpaces=visible(spaceRows);
+  const tabs=sectionEl.querySelector(".floor-tabs");
+  const plan=sectionEl.querySelector(".floor-plan");
+  const nameEl=sectionEl.querySelector(".floor-name");
+  const info=sectionEl.querySelector(".floor-info");
+  let currentFloor=floors[0]?.floor_id||"";
+  let selected="";
+
+  if(!floors.length){
+    tabs.style.display="none";
+    nameEl.textContent="尚未建立可用樓層";
+    plan.innerHTML=`<div class="floor-empty">請至 floor_config 新增樓層，或將 visible 設為 TRUE。</div>`;
+    info.style.display="none";
+    return;
+  }
+
+  tabs.innerHTML=floors.map((f,i)=>`<button class="floor-tab ${i===0?"active":""}" type="button" data-floor="${esc(f.floor_id)}">${esc(f.tab_label||f.floor_id)}</button>`).join("");
+
+  function currentConfig(){return floors.find(f=>String(f.floor_id)===String(currentFloor))||floors[0]}
+  function meta(id){return allSpaces.find(x=>String(x.floor_id)===String(currentFloor)&&String(x.space_id)===String(id))||{space_id:id,name:id,type:"public",clickable:false}}
+
+  function renderInfo(item){
+    if(!item||!bool(item.clickable)){
+      info.innerHTML=`<div class="floor-info-kicker">${esc(currentFloor)}</div><h3>請點選空間</h3><p>房間、戶外區域與部分公共空間可查看詳細資訊；走廊或樓梯可設定為僅顯示位置。</p>`;
+      return;
+    }
+    info.innerHTML=`<div class="floor-info-kicker">${esc(currentFloor)}</div><h3>${esc(item.name||item.space_id)}</h3><p>${esc(item.description||"目前尚未建立詳細介紹。")}</p>${floorPhotoModalButtonHtml(item)}`;
+    bindFloorPhotoModalButton(info,item);
+  }
+
+  function render(){
+    const f=currentConfig();
+    currentFloor=f.floor_id;
+    nameEl.textContent=f.title||f.floor_id;
+    const grid=floorGridFromLayout(layoutRows,f);
+    const rows=grid.length;
+    const cols=grid[0]?.length||1;
+    plan.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+    plan.style.gridTemplateRows=`repeat(${rows},minmax(38px,1fr))`;
+    plan.style.aspectRatio=`${cols}/${Math.max(rows*.72,1)}`;
+
+    const bounds=floorBounds(grid);
+    const ids=Object.keys(bounds);
+    if(!ids.length){
+      plan.innerHTML=`<div class="floor-empty" style="grid-column:1/${cols+1};grid-row:1/${rows+1}">此樓層尚未建立平面配置。</div>`;
+      renderInfo(null);
+      return;
+    }
+
+    const clickableIds=ids.filter(id=>bool(meta(id).clickable));
+    const preferred=String(f.default_space_id||"");
+    if(!clickableIds.includes(selected))selected=clickableIds.includes(preferred)?preferred:(clickableIds[0]||"");
+
+    plan.innerHTML=ids.map(id=>{
+      const b=bounds[id],m=meta(id),clickable=bool(m.clickable),type=String(m.type||"public");
+      return `<button type="button" class="floor-space type-${esc(type)} ${clickable?"clickable":"not-clickable"} ${id===selected?"active":""}" data-id="${esc(id)}" ${clickable?"":"disabled"} style="grid-column:${b.minC+1}/${b.maxC+2};grid-row:${b.minR+1}/${b.maxR+2}">
+        ${type==="stairs"?`<span class="floor-stairs-lines"></span>`:""}<strong>${esc(m.name||id)}</strong>
+      </button>`;
+    }).join("");
+
+    plan.querySelectorAll(".floor-space.clickable").forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.id;render()}));
+    renderInfo(selected?meta(selected):null);
+  }
+
+  tabs.querySelectorAll(".floor-tab").forEach(tab=>tab.addEventListener("click",()=>{
+    tabs.querySelectorAll(".floor-tab").forEach(x=>x.classList.remove("active"));
+    tab.classList.add("active");
+    currentFloor=tab.dataset.floor;
+    selected="";
+    render();
+  }));
+  render();
+}
+
+async function init(){
+  try{
+    const [
+      siteRows,
+      navigationRows,
+      stayRows,
+      playRows,
+      deviceRows,
+      guestRows,
+      manualRows,
+      blockRows,
+      assetRows
+    ]=await Promise.all(SHEETS.map(loadSheet));
+
+    const floorResults=await Promise.allSettled(FLOOR_SHEETS.map(loadSheet));
+    const floorConfigRows=floorResults[0].status==="fulfilled"?floorResults[0].value:FALLBACK_FLOOR_CONFIG;
+    const floorLayoutRows=floorResults[1].status==="fulfilled"?floorResults[1].value:FALLBACK_FLOOR_LAYOUT;
+    const floorSpaceRows=floorResults[2].status==="fulfilled"?floorResults[2].value:FALLBACK_FLOOR_SPACES;
+
+    const cfg=cfgMap(siteRows);
+    renderHero(cfg);
+
+    const sections=visible(navigationRows).sort((a,b)=>num(a.sort)-num(b.sort));
+    if(!sections.some(s=>s.section_id==="floor_guide")){
+      sections.push({section_id:"floor_guide",title:"空間導覽",icon:"🗺️",description:"查看室內、戶外與各樓層空間位置",subtitle:"互動式空間平面圖",sort:4,visible:true,show_in_menu:true});
+      sections.sort((a,b)=>num(a.sort)-num(b.sort));
+    }
+    mainMenu.innerHTML=sections.filter(s=>bool(s.show_in_menu)).map(s=>`
+      <a href="#${esc(s.section_id)}">
+        <div class="menu-left">
+          <div class="menu-icon">${esc(s.icon||"")}</div>
+          <div>
+            <strong>${esc(s.title)}</strong>
+            <small>${esc(s.description||"")}</small>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    `).join("");
+
+    let pageHtml="";
+    sections.forEach(s=>{
+      if(s.section_id==="stay")pageHtml+=renderStay(s,stayRows);
+      else if(s.section_id==="play")pageHtml+=renderPlaySection(s);
+      else if(s.section_id==="devices")pageHtml+=renderDevices(s,deviceRows,blockRows);
+      else if(s.section_id==="floor_guide")pageHtml+=renderFloorGuide(s);
+      else if(s.section_id==="checkout")pageHtml+=renderCheckout(s,guestRows);
+      else if(s.section_id==="contact")pageHtml+=renderContact(s,guestRows);
+      else if(s.section_id==="manual")pageHtml+=renderManual(s,manualRows,blockRows);
+    });
+    content.innerHTML=pageHtml;
+
+    const floorEl=document.querySelector(".floor-guide-card");
+    if(floorEl)bindFloorGuide(floorEl,floorConfigRows,floorLayoutRows,floorSpaceRows);
+
+    const playEl=document.querySelector(".play-section");
+    if(playEl)bindPlay(playEl,playRows,blockRows);
+
+    const manualEl=document.querySelector(".manual");
+    if(manualEl){
+      const toggleAll=manualEl.querySelector(".manual-toggle-all");
+      const manualDetails=[...manualEl.querySelectorAll(":scope > details")];
+
+      const syncToggleLabel=()=>{
+        const allOpen=manualDetails.length>0&&manualDetails.every(d=>d.open);
+        toggleAll.textContent=allOpen?"收合全部":"展開全部";
+        toggleAll.setAttribute("aria-expanded",String(allOpen));
+      };
+
+      if(toggleAll){
+        toggleAll.addEventListener("click",()=>{
+          const shouldOpen=!manualDetails.every(d=>d.open);
+          manualDetails.forEach(d=>d.open=shouldOpen);
+          syncToggleLabel();
+        });
+
+        manualDetails.forEach(d=>d.addEventListener("toggle",syncToggleLabel));
+        syncToggleLabel();
+      }
+    }
+
+    footer.innerHTML=`${esc(cfg.site_name||"蒔裳秝景")} ${esc(cfg.site_name_en||"Chance Villa262")}<br>${esc(cfg.footer_text||"")}`;
+  }catch(err){
+    console.error("Google Sheet V6 資料載入失敗：",err);
+    renderHero({
+      site_name:"蒔裳秝景",
+      site_name_en:"Chance Villa262",
+      slogan:"Where every season becomes a beautiful memory.",
+      welcome_text:"網站內容暫時無法載入，請稍後重新整理。"
+    });
+  }
+}
+
+const backToTop=document.getElementById("backToTop");
+
+function updateBackToTop(){
+  if(window.scrollY>500){
+    backToTop.classList.add("show");
+  }else{
+    backToTop.classList.remove("show");
+  }
+}
+
+window.addEventListener("scroll",updateBackToTop,{passive:true});
+
+backToTop.addEventListener("click",()=>{
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+});
+
+updateBackToTop();
+
+init();
+</script>
+<div class="test-version-badge">TEST｜照片彈窗 Demo</div>
+
+<div id="photoModal" class="photo-modal" aria-hidden="true">
+  <div class="photo-modal-backdrop" data-close-photo-modal></div>
+  <section class="photo-modal-panel" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <header class="photo-modal-header">
+      <div class="photo-modal-title">
+        <strong id="photoModalTitle">空間照片</strong>
+        <span id="photoModalSubtitle"></span>
+      </div>
+      <button id="photoModalClose" class="photo-modal-close" type="button" aria-label="關閉照片">×</button>
+    </header>
+    <div class="photo-modal-stage">
+      <button class="photo-modal-arrow prev" type="button" aria-label="上一張">‹</button>
+      <div id="photoModalTrack" class="photo-modal-track"></div>
+      <button class="photo-modal-arrow next" type="button" aria-label="下一張">›</button>
+      <div class="photo-modal-footer">
+        <div id="photoModalCount" class="photo-modal-count"></div>
+        <div id="photoModalDots" class="photo-modal-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
